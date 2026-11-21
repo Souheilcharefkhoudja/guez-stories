@@ -75,7 +75,7 @@ if not files:
     raise SystemExit("Aucune photo/vidéo")
 todo = [f for f in files if f not in state["posted"]]
 if not todo:
-    state["posted"] = []; todo = files
+    save(); raise SystemExit("Rien de nouveau a poster")
 todo.sort(key=lambda f: (not f.startswith("tg_"), f))
 pick = todo[0]
 
