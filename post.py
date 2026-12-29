@@ -72,10 +72,10 @@ if TG:
 # 2) Pick next: unposted Telegram items first, then the rest
 files = sorted(f for f in os.listdir(PHOTOS) if f.lower().endswith(IMG + VID))
 if not files:
-    raise SystemExit("Aucune photo/vidéo")
+    print("Aucune photo/vidéo"); raise SystemExit(0)
 todo = [f for f in files if f not in state["posted"]]
 if not todo:
-    save(); raise SystemExit("Rien de nouveau a poster")
+    print("Rien de nouveau a poster"); raise SystemExit(0)
 todo.sort(key=lambda f: (not f.startswith("tg_"), f))
 pick = todo[0]
 
